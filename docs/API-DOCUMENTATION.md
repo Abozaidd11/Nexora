@@ -9,7 +9,8 @@ This document follows a **per-API template**: *Description → Base URL → Endp
 **Global notes**
 
 - All JSON APIs are under path prefix **`/api`**.
-- **Swagger UI:** `GET /api/docs` on the same host as the API.
+- **Swagger UI (OpenAPI 3):** `GET /api/docs` on the same host as the API. The spec combines `swagger-jsdoc` scans with merged definitions in `backend/src/config/swagger.manual.paths.js`.
+- **Postman / Insomnia / Apidog:** import [postman/Nexora-Commerce.postman_collection.json](./postman/Nexora-Commerce.postman_collection.json) (see [postman/README.md](./postman/README.md)).
 - Unless noted, responses use the **success envelope**: `{ "success": true, "message": string, "data": object }`.
 - Errors use: `{ "success": false, "message": string, "code": string, "timestamp": string }` (see each **Errors** section).
 

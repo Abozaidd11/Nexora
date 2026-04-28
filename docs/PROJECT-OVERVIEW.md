@@ -12,7 +12,7 @@ Nexora Commerce is a modern web application that supports **online retail operat
 
 ---
 
-## 2. Objectives
+## 2. Objectives 
 
 | Objective | Description |
 |-----------|-------------|
@@ -70,9 +70,10 @@ Nexora Commerce is a modern web application that supports **online retail operat
 | [Database Schema](./DATABASE-SCHEMA.md) | Collections, fields, indexes, relationships, constraints. |
 | [Technical Requirements (TRD)](./TECHNICAL-REQUIREMENTS.md) | Architecture, stack, infrastructure, diagrams (Mermaid + Draw.io guidance). |
 | [API Documentation](./API-DOCUMENTATION.md) | Endpoints, auth, samples, integration guidelines. |
+| [Bonuses (Swagger, Postman, tests)](./BONUSES.md) | Checklist for course bonus deliverables. |
 
 ---
 
 ## 7. Note for PDF packaging
 
-When sending this package to a colleague, attach **all five** markdown or exported-PDF files together. For diagrams, refer them to the TRD sections **“Mermaid diagrams”** and **“Draw.io (diagrams.net) guidance”** so visuals can be rendered or redrawn consistently.
+When sending this package to a colleague, attach the **markdown or PDF exports** from `docs/` (overview, FRD, TRD, database schema, API doc, bonuses checklist, Postman README) together as needed. For diagrams, refer them to the TRD sections **“Mermaid diagrams”** and **“Draw.io (diagrams.net) guidance”** so visuals can be rendered or redrawn consistently.

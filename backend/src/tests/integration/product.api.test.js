@@ -19,6 +19,32 @@ describe('Product API Integration Tests', () => {
     customerToken = generateAuthToken(customer);
   });
 
+  describe('GET /api/products/:id', () => {
+    it('should return a single product by id', async () => {
+      const product = await createTestProduct({ name: 'Single View Product' });
+
+      const response = await request(app)
+        .get(`/api/products/${product._id}`)
+        .expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.name).toBe('Single View Product');
+    });
+  });
+
+  describe('GET /api/products/search', () => {
+    it('should return search results structure', async () => {
+      await createTestProduct({ name: 'UniqueSearchMarkerXYZ' });
+
+      const response = await request(app)
+        .get('/api/products/search?q=UniqueSearchMarkerXYZ')
+        .expect(200);
+
+      expect(response.body.success).toBe(true);
+      expect(response.body.data).toHaveProperty('products');
+    });
+  });
+
   describe('GET /api/products', () => {
     beforeEach(async () => {
       await createTestProduct({ name: 'Product 1', price: 100 });

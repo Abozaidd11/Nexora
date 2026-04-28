@@ -233,9 +233,17 @@ Headers:
 ## 🧪 Testing
 
 ```bash
-# Run tests (coming soon)
-npm test
+cd backend && npm test
 ```
+
+## 🎓 Course bonuses (Swagger, Postman, env, coverage)
+
+See **[docs/BONUSES.md](docs/BONUSES.md)** for:
+
+- **Swagger UI** at `http://localhost:5000/api/docs` (with backend running)
+- **Postman / Insomnia / Apidog** collection: [docs/postman/Nexora-Commerce.postman_collection.json](docs/postman/Nexora-Commerce.postman_collection.json)
+- **MongoDB / JWT** via `.env` (template: `backend/.env.example`)
+- **Integration tests** including **admin image upload** (multer) and extra endpoint smoke tests
 
 ## 📈 Next Stages
 
