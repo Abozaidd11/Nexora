@@ -1,0 +1,8 @@
+{
+  "typescript.validate.enable": false,
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false,
+  "javascript.validate.enable": true,
+  "cSpell.words": [
+    "ecommerce"
+  ]
+}
