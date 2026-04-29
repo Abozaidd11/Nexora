@@ -109,11 +109,11 @@ const resetData = async () => {
 const main = async () => {
   try {
     await connect();
-    logger.info('✅ Database connected');
+    logger.info(' Database connected');
 
     const summary = await resetData();
 
-    logger.info('✅ Admin panel data reset complete');
+    logger.info(' Admin panel data reset complete');
     logger.info(`Removed non-admin users: ${summary.deleted.nonAdminUsers}`);
     logger.info(`Removed orders: ${summary.deleted.orders}`);
     logger.info(`Removed products: ${summary.deleted.products}`);
@@ -131,7 +131,7 @@ const main = async () => {
 
     process.exit(0);
   } catch (error) {
-    logger.error('❌ Failed to reset admin panel data:', error.message || error);
+    logger.error(' Failed to reset admin panel data:', error.message || error);
     process.exit(1);
   }
 };

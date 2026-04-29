@@ -667,7 +667,7 @@ export default function ProductForm() {
                         <strong className="text-foreground">{form.stock || t('admin.productsPage.emDash')}</strong>
                       </span>
                       {form.stock !== '' && Number(form.stock) <= Number(form.lowStockThreshold) && Number(form.stock) > 0 && (
-                        <span className="text-orange-500 font-semibold">⚠ {t('admin.productForm.lowStock')}</span>
+                        <span className="text-orange-500 font-semibold"> {t('admin.productForm.lowStock')}</span>
                       )}
                       {form.stock !== '' && Number(form.stock) === 0 && (
                         <span className="text-destructive font-semibold">{t('admin.productForm.outOfStock')}</span>

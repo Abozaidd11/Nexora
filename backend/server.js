@@ -11,7 +11,7 @@ const QueueService = require('./src/modules/queue/QueueService');
 const EventBus = require('./src/modules/events/EventBus');
 const WebSocketGateway = require('./src/modules/realtime/WebSocketGateway');
 
-const PORT = Number(process.env.PORT || 5000);
+const PORT = Number(process.env.PORT || 5001);
 
 /**
  * Seed default categories if none exist
@@ -41,9 +41,9 @@ const seedCategories = async () => {
         seeded++;
       }
     }
-    if (seeded > 0) logger.info(`✅ Seeded ${seeded} default categories\n`);
+    if (seeded > 0) logger.info(` Seeded ${seeded} default categories\n`);
   } catch (err) {
-    logger.warn(`⚠️  Category seed failed: ${err.message}\n`);
+    logger.warn(` Category seed failed: ${err.message}\n`);
   }
 };
 
@@ -52,55 +52,55 @@ const seedCategories = async () => {
  */
 const startServer = async () => {
   try {
-    logger.info('🚀 Starting production-hardened server...\n');
+    logger.info('Starting production-hardened server...\n');
 
     // 1. Connect to MongoDB
-    logger.info('📦 Connecting to MongoDB...');
+    logger.info('Connecting to MongoDB...');
     await connectDB();
-    logger.info('✅ MongoDB connected\n');
+    logger.info(' MongoDB connected\n');
 
     // 1a. Seed default categories if DB is empty
     await seedCategories();
 
     // 2. Connect to Redis (optional — server starts without it)
-    logger.info('🔴 Connecting to Redis...');
+    logger.info(' Connecting to Redis...');
     try {
       const redisStatus = await connectRedis();
       if (redisStatus?.ok) {
-        logger.info('✅ Redis connected\n');
+        logger.info(' Redis connected\n');
       } else if (redisStatus?.reason === 'disabled') {
-        logger.info('ℹ️  Redis disabled by configuration\n');
+        logger.info(' Redis disabled by configuration\n');
       } else {
-        logger.warn('⚠️  Redis disabled/unavailable — continuing without cache\n');
+        logger.warn('  Redis disabled/unavailable — continuing without cache\n');
       }
     } catch (err) {
-      logger.warn(`⚠️  Redis unavailable: ${err.message} — continuing without cache\n`);
+      logger.warn(`Redis unavailable: ${err.message} — continuing without cache\n`);
     }
 
     // 3. Initialize Queue System (optional)
-    logger.info('📬 Initializing queue system...');
+    logger.info(' Initializing queue system...');
     try {
       const queueReady = await QueueService.initialize();
       if (queueReady) {
-        logger.info('✅ Queue system ready\n');
+        logger.info(' Queue system ready\n');
       } else {
-        logger.info('ℹ️  Queue system disabled — continuing without queues\n');
+        logger.info(' Queue system disabled — continuing without queues\n');
       }
     } catch (err) {
-      logger.warn(`⚠️  Queue system unavailable: ${err.message} — continuing without queues\n`);
+      logger.warn(`  Queue system unavailable: ${err.message} — continuing without queues\n`);
     }
 
     // 4. Initialize Event Bus (optional)
-    logger.info('📡 Initializing event bus...');
+    logger.info(' Initializing event bus...');
     try {
       const eventBusReady = await EventBus.initialize();
       if (eventBusReady) {
-        logger.info('✅ Event bus ready\n');
+        logger.info(' Event bus ready\n');
       } else {
-        logger.info('ℹ️  Event bus disabled — continuing without events\n');
+        logger.info('Event bus disabled — continuing without events\n');
       }
     } catch (err) {
-      logger.warn(`⚠️  Event bus unavailable: ${err.message} — continuing without events\n`);
+      logger.warn(`  Event bus unavailable: ${err.message} — continuing without events\n`);
     }
 
     // 5. Create HTTP server
@@ -113,19 +113,19 @@ const startServer = async () => {
     let fallbackAttempts = 0;
 
     // 6. Initialize WebSocket Gateway
-    logger.info('🔌 Initializing WebSocket gateway...');
+    logger.info('Initializing WebSocket gateway...');
     WebSocketGateway.initialize(server);
-    logger.info('✅ WebSocket gateway ready\n');
+    logger.info('WebSocket gateway ready\n');
 
     // 7. Start HTTP server
     const onListening = () => {
       logger.info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-      logger.info(`✅ Server running on port ${currentPort}`);
-      logger.info(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
-      logger.info(`📝 API Health: http://localhost:${currentPort}/api/health`);
-      logger.info(`🔌 WebSocket: ws://localhost:${currentPort}`);
+      logger.info(` Server running on port ${currentPort}`);
+      logger.info(` Environment: ${process.env.NODE_ENV || 'development'}`);
+      logger.info(` API Health: http://localhost:${currentPort}/api/health`);
+      logger.info(` WebSocket: ws://localhost:${currentPort}`);
       logger.info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-      logger.info('🎉 Production-hardened backend ready!');
+      logger.info(' Production-hardened backend ready!');
       logger.info('   ✓ Redis cache layer');
       logger.info('   ✓ BullMQ async processing');
       logger.info('   ✓ Event-driven architecture');
@@ -144,7 +144,7 @@ const startServer = async () => {
       if (error && error.code === 'EADDRINUSE' && listenRetries < MAX_LISTEN_RETRIES) {
         listenRetries += 1;
         logger.warn(
-          `⚠️  Port ${currentPort} is busy (retry ${listenRetries}/${MAX_LISTEN_RETRIES}). Retrying in ${LISTEN_RETRY_DELAY_MS}ms...`
+          ` Port ${currentPort} is busy (retry ${listenRetries}/${MAX_LISTEN_RETRIES}). Retrying in ${LISTEN_RETRY_DELAY_MS}ms...`
         );
         setTimeout(() => {
           startListening();
@@ -161,7 +161,7 @@ const startServer = async () => {
         fallbackAttempts += 1;
         listenRetries = 0;
         currentPort += 1;
-        logger.warn(`⚠️  Falling back to port ${currentPort} (attempt ${fallbackAttempts}/${MAX_PORT_FALLBACKS})`);
+        logger.warn(`  Falling back to port ${currentPort} (attempt ${fallbackAttempts}/${MAX_PORT_FALLBACKS})`);
         setTimeout(() => {
           startListening();
         }, 100);
@@ -169,9 +169,9 @@ const startServer = async () => {
       }
 
       if (error && error.code === 'EADDRINUSE') {
-        logger.error(`❌ Port ${currentPort} is already in use. Stop the existing process or change PORT in backend/.env`);
+        logger.error(` Port ${currentPort} is already in use. Stop the existing process or change PORT in backend/.env`);
       } else {
-        logger.error('❌ HTTP server failed to start:', error?.message || error);
+        logger.error(' HTTP server failed to start:', error?.message || error);
       }
       process.exit(1);
     });
@@ -190,32 +190,32 @@ const startServer = async () => {
       logger.info(`\n${signal} received. Starting graceful shutdown...`);
 
       server.close(async () => {
-        logger.info('🛑 HTTP server closed');
+        logger.info(' HTTP server closed');
 
         try {
           await WebSocketGateway.shutdown();
-          logger.info('🛑 WebSocket gateway closed');
+          logger.info(' WebSocket gateway closed');
 
           await EventBus.shutdown();
-          logger.info('🛑 Event bus closed');
+          logger.info(' Event bus closed');
 
           await QueueService.shutdown();
-          logger.info('🛑 Queue system closed');
+          logger.info(' Queue system closed');
 
           await closeRedis();
-          logger.info('🛑 Redis connection closed');
+          logger.info('Redis connection closed');
 
-          logger.info('✅ Graceful shutdown complete');
+          logger.info('Graceful shutdown complete');
           process.exit(0);
         } catch (error) {
-          logger.error('❌ Error during shutdown:', error);
+          logger.error('Error during shutdown:', error);
           process.exit(1);
         }
       });
 
       // Force shutdown after 30 seconds
       setTimeout(() => {
-        logger.error('⚠️  Forceful shutdown after timeout');
+        logger.error('  Forceful shutdown after timeout');
         process.exit(1);
       }, 30000);
     };
@@ -226,7 +226,7 @@ const startServer = async () => {
     process.on('SIGUSR2', () => shutdown('SIGUSR2'));
 
   } catch (error) {
-    logger.error("❌ Failed to start server:", error.message);
+    logger.error(" Failed to start server:", error.message);
     process.exit(1);
   }
 };

@@ -51,7 +51,7 @@ const seedPermissions = async () => {
     );
   }
 
-  logger.info(`✅ Seeded ${permissions.length} permissions`);
+  logger.info(` Seeded ${permissions.length} permissions`);
 };
 
 /**
@@ -100,7 +100,7 @@ const seedRoles = async () => {
     );
   }
 
-  logger.info(`✅ Seeded ${roles.length} roles`);
+  logger.info(` Seeded ${roles.length} roles`);
 };
 
 /**
@@ -108,14 +108,14 @@ const seedRoles = async () => {
  */
 const seedRBAC = async () => {
   try {
-    logger.info('🌱 Seeding RBAC data...');
+    logger.info(' Seeding RBAC data...');
     
     await seedPermissions();
     await seedRoles();
     
-    logger.info('✅ RBAC seeding completed successfully');
+    logger.info(' RBAC seeding completed successfully');
   } catch (error) {
-    logger.error('❌ RBAC seeding failed:', error);
+    logger.error(' RBAC seeding failed:', error);
     throw error;
   }
 };

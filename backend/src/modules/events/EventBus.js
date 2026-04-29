@@ -32,7 +32,7 @@ class EventBus {
     this.registerEventWorkers();
 
     this.initialized = true;
-    logger.info('✅ Event bus initialized');
+    logger.info(' Event bus initialized');
     return true;
   }
 
@@ -42,7 +42,7 @@ class EventBus {
   async emit(eventName, data, options = {}) {
     try {
       await QueueService.addJob('events', eventName, data, options);
-      logger.info(`📡 Event emitted: ${eventName}`);
+      logger.info(` Event emitted: ${eventName}`);
       return true;
     } catch (error) {
       logger.error(`Failed to emit event ${eventName}:`, error.message);
@@ -57,7 +57,7 @@ class EventBus {
     QueueService.registerWorker('events', async (job) => {
       const { name, data } = job;
       
-      logger.info(`⚡ Processing event: ${name}`);
+      logger.info(` Processing event: ${name}`);
 
       try {
         // Route to appropriate handler
@@ -79,7 +79,7 @@ class EventBus {
             break;
 
           default:
-            logger.info(`⚠️  No handler for event: ${name}`);
+            logger.info(`️  No handler for event: ${name}`);
         }
 
         return { success: true, event: name };
@@ -97,7 +97,7 @@ class EventBus {
    */
 
   async handleOrderCreated(data) {
-    logger.info(`📦 Handling order.created: ${data.orderId}`);
+    logger.info(` Handling order.created: ${data.orderId}`);
     
     // TODO: Send order confirmation email
     // TODO: Update analytics
@@ -107,7 +107,7 @@ class EventBus {
   }
 
   async handleOrderCancelled(data) {
-    logger.info(`❌ Handling order.cancelled: ${data.orderId}`);
+    logger.info(` Handling order.cancelled: ${data.orderId}`);
     
     // TODO: Send cancellation email
     // TODO: Update analytics
@@ -117,7 +117,7 @@ class EventBus {
   }
 
   async handleProductStockLow(data) {
-    logger.info(`⚠️  Handling product.stock.low: ${data.productId}`);
+    logger.info(`️  Handling product.stock.low: ${data.productId}`);
     
     // TODO: Send alert to admin
     // TODO: Notify purchasing team
@@ -127,7 +127,7 @@ class EventBus {
   }
 
   async handleUserRegistered(data) {
-    logger.info(`👤 Handling user.registered: ${data.userId}`);
+    logger.info(` Handling user.registered: ${data.userId}`);
     
     // TODO: Send welcome email
     // TODO: Update analytics

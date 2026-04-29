@@ -10,14 +10,20 @@ const { hashToken, generateToken } = require('../../../core/security/hash');
 const { AuthError, ValidationError, NotFoundError } = require('../../../core/errors');
 
 class AuthService {
+  normalizeEmail(email) {
+    return String(email || '').trim().toLowerCase();
+  }
+
   /**
    * Register new user
    * @param {Object} userData - User registration data
    * @returns {Promise<Object>} User and tokens
    */
   async register({ name, email, password }) {
+    const normalizedEmail = this.normalizeEmail(email);
+
     // Check if email already exists
-    const emailExists = await userRepository.emailExists(email);
+    const emailExists = await userRepository.emailExists(normalizedEmail);
     if (emailExists) {
       throw new ValidationError('Email already registered');
     }
@@ -29,14 +35,14 @@ class AuthService {
     // Determine role — only the predefined admin credentials get admin role
     const ADMIN_EMAIL = 'admin@gmail.com';
     const ADMIN_PASSWORD = 'admin123';
-    const role = (email.toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD)
+    const role = (normalizedEmail === ADMIN_EMAIL && password === ADMIN_PASSWORD)
       ? 'admin'
       : 'customer';
 
     // Create user (auto-verify email in development)
     const user = await userRepository.create({
       name,
-      email,
+      email: normalizedEmail,
       password,
       role,
       emailVerified: true,
@@ -58,7 +64,7 @@ class AuthService {
     await userRepository.updateById(user._id, { refreshTokenHash });
 
     // TODO: Send verification email
-    logger.info(`📧 Email verification token (for testing): ${verificationToken}`);
+    logger.info(` Email verification token (for testing): ${verificationToken}`);
     logger.info(`   Use this to verify: POST /api/auth/verify-email with { "token": "${verificationToken}" }`);
 
     return {
@@ -75,8 +81,10 @@ class AuthService {
    * @returns {Promise<Object>} User and tokens
    */
   async login(email, password) {
+    const normalizedEmail = this.normalizeEmail(email);
+
     // Find user with password
-    const user = await userRepository.findByEmail(email, true);
+    const user = await userRepository.findByEmail(normalizedEmail, true);
     
     if (!user) {
       throw new AuthError('Invalid email or password', 'INVALID_CREDENTIALS');

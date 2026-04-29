@@ -1,8 +1,8 @@
-# 🚀 Enterprise E-commerce Backend - Stage 5.6
+#  Enterprise E-commerce Backend - Stage 5.6
 
 **Production-hardened distributed system ready for 100k+ concurrent users**
 
-## 📋 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -55,18 +55,18 @@ curl http://localhost:5000/api/health/queue
 
 ---
 
-## 🎯 What's New in Stage 5.6
+##  What's New in Stage 5.6
 
 ### Infrastructure Upgrades
 
-✅ **Redis Caching Layer** - 10x-100x faster responses  
-✅ **BullMQ Async Queues** - Email, events, analytics processing  
-✅ **WebSocket Real-time** - Live admin dashboard updates  
-✅ **Circuit Breakers** - Fault tolerance for external services  
-✅ **Distributed Rate Limiting** - Redis-based (shared across servers)  
-✅ **Performance Optimization** - Compression, response time tracking  
-✅ **Security Hardening** - Strict CSP, request sanitization  
-✅ **Health Monitoring** - 5 health check endpoints  
+ **Redis Caching Layer** - 10x-100x faster responses  
+ **BullMQ Async Queues** - Email, events, analytics processing  
+ **WebSocket Real-time** - Live admin dashboard updates  
+ **Circuit Breakers** - Fault tolerance for external services  
+ **Distributed Rate Limiting** - Redis-based (shared across servers)  
+ **Performance Optimization** - Compression, response time tracking  
+ **Security Hardening** - Strict CSP, request sanitization  
+ **Health Monitoring** - 5 health check endpoints  
 
 ### Performance Improvements
 
@@ -83,7 +83,7 @@ curl http://localhost:5000/api/health/queue
 
 ---
 
-## 📚 API Documentation
+##  API Documentation
 
 ### Health Endpoints (NEW)
 
@@ -126,7 +126,7 @@ GET    /api/analytics/users        # User analytics
 
 ---
 
-## 🔧 Configuration
+##  Configuration
 
 ### Environment Variables
 
@@ -161,7 +161,7 @@ CLIENT_URL=http://localhost:3000
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Manual Testing
 
@@ -220,7 +220,7 @@ socket.on('stock:alert', (alert) => {
 
 ---
 
-## 📊 Monitoring
+##  Monitoring
 
 ### Health Checks
 
@@ -256,7 +256,7 @@ X-RateLimit-Reset: 2024-01-15T14:30:00.000Z
 
 ---
 
-## 🐳 Docker Deployment
+##  Docker Deployment
 
 ```bash
 # Using docker-compose
@@ -300,7 +300,7 @@ volumes:
 
 ---
 
-## 🚀 Production Deployment
+##  Production Deployment
 
 ### Multi-Server Setup
 
@@ -337,14 +337,14 @@ kubectl logs -f ecommerce-api-xxxxx
 
 ---
 
-## 📖 Documentation
+##  Documentation
 
 - **[STAGE_5.6_INSTALLATION.md](STAGE_5.6_INSTALLATION.md)** - Detailed installation guide
 - **[STAGE_5.6_COMPLETE.md](STAGE_5.6_COMPLETE.md)** - Full Stage 5.6 documentation
 
 ---
 
-## 🛠️ Architecture
+## ️ Architecture
 
 ```
 ┌─────────────────────────────────────┐
@@ -374,7 +374,7 @@ kubectl logs -f ecommerce-api-xxxxx
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -384,13 +384,13 @@ kubectl logs -f ecommerce-api-xxxxx
 
 ---
 
-## 📝 License
+##  License
 
 ISC
 
 ---
 
-## 🎉 Production Readiness Score
+##  Production Readiness Score
 
 **94.5/100** ⭐⭐⭐⭐⭐
 
@@ -400,7 +400,7 @@ ISC
 - Security: 94/100
 - Monitoring: 93/100
 
-**Ready for production deployment!** 🚀
+**Ready for production deployment!** 
 
 ---
 

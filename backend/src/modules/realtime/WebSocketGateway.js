@@ -36,7 +36,7 @@ class WebSocketGateway {
     this.setupMiddleware();
     this.setupEventHandlers();
 
-    logger.info('✅ WebSocket Gateway initialized');
+    logger.info(' WebSocket Gateway initialized');
   }
 
   /**

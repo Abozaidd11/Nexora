@@ -168,9 +168,9 @@ const emailCircuitBreaker = new CircuitBreaker({
   successThreshold: 2,
   timeout: 30000, // 30s
   requestTimeout: 5000, // 5s timeout per email
-  onOpen: () => logger.warn('⚠️  Email circuit breaker OPEN'),
-  onClose: () => logger.info('✅ Email circuit breaker CLOSED'),
-  onHalfOpen: () => logger.info('🔄 Email circuit breaker HALF-OPEN')
+  onOpen: () => logger.warn('️  Email circuit breaker OPEN'),
+  onClose: () => logger.info(' Email circuit breaker CLOSED'),
+  onHalfOpen: () => logger.info(' Email circuit breaker HALF-OPEN')
 });
 
 /**
@@ -181,9 +181,9 @@ const externalApiCircuitBreaker = new CircuitBreaker({
   successThreshold: 2,
   timeout: 60000, // 60s
   requestTimeout: 10000, // 10s timeout
-  onOpen: () => logger.warn('⚠️  External API circuit breaker OPEN'),
-  onClose: () => logger.info('✅ External API circuit breaker CLOSED'),
-  onHalfOpen: () => logger.info('🔄 External API circuit breaker HALF-OPEN')
+  onOpen: () => logger.warn('️  External API circuit breaker OPEN'),
+  onClose: () => logger.info(' External API circuit breaker CLOSED'),
+  onHalfOpen: () => logger.info(' External API circuit breaker HALF-OPEN')
 });
 
 module.exports = {

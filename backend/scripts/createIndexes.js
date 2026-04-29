@@ -10,11 +10,11 @@ const config = require('../config');
 
 const createAnalyticsIndexes = async () => {
   try {
-    logger.info('📊 Creating analytics indexes...');
+    logger.info(' Creating analytics indexes...');
 
     // Connect to MongoDB
     await mongoose.connect(config.mongoUri);
-    logger.info('✅ Connected to MongoDB');
+    logger.info(' Connected to MongoDB');
 
     const db = mongoose.connection.db;
 
@@ -26,7 +26,7 @@ const createAnalyticsIndexes = async () => {
     await db.collection('orders').createIndex({ status: 1, createdAt: -1 });
     await db.collection('orders').createIndex({ paymentStatus: 1, status: 1 });
     await db.collection('orders').createIndex({ 'items.productId': 1 });
-    logger.info('✅ Order indexes created');
+    logger.info(' Order indexes created');
 
     // Products collection indexes
     logger.info('Creating Product indexes...');
@@ -34,32 +34,32 @@ const createAnalyticsIndexes = async () => {
     await db.collection('products').createIndex({ stock: 1 });
     await db.collection('products').createIndex({ isActive: 1, stock: 1 });
     await db.collection('products').createIndex({ createdAt: -1 });
-    logger.info('✅ Product indexes created');
+    logger.info(' Product indexes created');
 
     // Users collection indexes
     logger.info('Creating User indexes...');
     await db.collection('users').createIndex({ createdAt: -1 });
     await db.collection('users').createIndex({ updatedAt: -1 });
     await db.collection('users').createIndex({ role: 1 });
-    logger.info('✅ User indexes created');
+    logger.info(' User indexes created');
 
     // Categories collection indexes
     logger.info('Creating Category indexes...');
     await db.collection('categories').createIndex({ isActive: 1 });
     await db.collection('categories').createIndex({ parent: 1 });
-    logger.info('✅ Category indexes created');
+    logger.info(' Category indexes created');
 
     // Carts collection indexes
     logger.info('Creating Cart indexes...');
     await db.collection('carts').createIndex({ user: 1 }, { unique: true });
     await db.collection('carts').createIndex({ updatedAt: -1 });
-    logger.info('✅ Cart indexes created');
+    logger.info(' Cart indexes created');
 
-    logger.info('✅ All analytics indexes created successfully');
+    logger.info(' All analytics indexes created successfully');
     
     process.exit(0);
   } catch (error) {
-    logger.error('❌ Index creation failed:', error);
+    logger.error(' Index creation failed:', error);
     process.exit(1);
   }
 };

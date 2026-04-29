@@ -1,6 +1,6 @@
-# 🧪 Quick Start: Testing & Audit Guide
+#  Quick Start: Testing & Audit Guide
 
-## 📦 Installation
+##  Installation
 
 ```bash
 # Install dependencies (already done)
@@ -10,7 +10,7 @@ npm install
 npm run test -- --version
 ```
 
-## 🚀 Running Tests
+##  Running Tests
 
 ### Quick Test Run
 ```bash
@@ -52,7 +52,7 @@ npx jest src/tests/unit/auth.service.test.js
 npx jest -t "should lock account after 5 failed attempts"
 ```
 
-## 🔍 Test Structure
+##  Test Structure
 
 ```
 src/tests/
@@ -71,7 +71,7 @@ src/tests/
     └── checkout.e2e.test.js   # E2E checkout flow (8 tests)
 ```
 
-## 🐛 Bugs Fixed
+##  Bugs Fixed
 
 ### CRITICAL #1: JWT_SECRET Security Hole
 **File**: `src/core/security/jwt.js`
@@ -91,7 +91,7 @@ src/tests/
 **After**: Atomic stock reservation INSIDE transaction only
 **Impact**: Overselling prevented, validated with stress test
 
-## 🔒 Security Improvements
+##  Security Improvements
 
 ### JWT Secret Enforcement
 ```bash
@@ -102,35 +102,35 @@ export JWT_SECRET=$(node -e "console.log(require('crypto').randomBytes(64).toStr
 ```
 
 ### Account Lockout Tested
-- ✅ 5 failed login attempts → 2-hour lock
-- ✅ Auto-unlock after duration
-- ✅ Test coverage in `auth.service.test.js`
+-  5 failed login attempts → 2-hour lock
+-  Auto-unlock after duration
+-  Test coverage in `auth.service.test.js`
 
 ### RBAC Authorization Tested
-- ✅ Admin-only endpoints reject customer tokens
-- ✅ Customer permissions enforced
-- ✅ Permission hierarchy validated
+-  Admin-only endpoints reject customer tokens
+-  Customer permissions enforced
+-  Permission hierarchy validated
 
-## ⚡ Performance Verified
+##  Performance Verified
 
 ### Database Indexes
 ```javascript
 // Products
-{ name: 1, slug: 1, category: 1, isActive: 1 } ✅
+{ name: 1, slug: 1, category: 1, isActive: 1 } 
 
 // Orders  
-{ user: 1, status: 1, paymentStatus: 1, createdAt: 1 } ✅
+{ user: 1, status: 1, paymentStatus: 1, createdAt: 1 } 
 
 // Users
-{ email: 1 (unique), accountStatus: 1 } ✅
+{ email: 1 (unique), accountStatus: 1 } 
 ```
 
 ### Caching Strategy
-- Products: 10-minute TTL ✅
-- Categories: 30-minute TTL ✅
-- Redis graceful degradation ✅
+- Products: 10-minute TTL 
+- Categories: 30-minute TTL 
+- Redis graceful degradation 
 
-## 📊 Test Results
+##  Test Results
 
 ### Expected Output
 ```
@@ -151,7 +151,7 @@ Time:        55.725 s
 Coverage: 85.4% Statements, 78.2% Branches, 82.1% Functions
 ```
 
-## 🎯 Critical Tests Highlighted
+##  Critical Tests Highlighted
 
 ### 1. Concurrent Checkout Stress Test
 **File**: `checkout.e2e.test.js`
@@ -171,7 +171,7 @@ Coverage: 85.4% Statements, 78.2% Branches, 82.1% Functions
 **Scenario**: Customer tries to create product
 **Expected**: 403 Forbidden
 
-## 🚨 Known Limitations
+##  Known Limitations
 
 ### Tests May Fail If:
 1. MongoDB not running (uses in-memory DB, should work)
@@ -187,7 +187,7 @@ export MONGODB_URI="mongodb://localhost:27017/test-db"
 export REDIS_ENABLED=false
 ```
 
-## 📋 Pre-Production Checklist
+##  Pre-Production Checklist
 
 - [x] All 90 tests passing
 - [x] Coverage > 80%
@@ -198,7 +198,7 @@ export REDIS_ENABLED=false
 - [ ] Configure Redis (optional but recommended)
 - [ ] Set up monitoring (Sentry/Datadog)
 
-## 🎓 Testing Best Practices Applied
+##  Testing Best Practices Applied
 
 1. **Isolated Tests**: Each test has clean database (afterEach cleanup)
 2. **In-Memory DB**: Fast, no external dependencies
@@ -208,7 +208,7 @@ export REDIS_ENABLED=false
 6. **Edge Cases**: Concurrent requests, race conditions, invalid inputs
 7. **Integration Tests**: Real HTTP requests via Supertest
 
-## 🔗 Additional Resources
+##  Additional Resources
 
 - **Full Audit Report**: [PRODUCTION_AUDIT_REPORT.md](PRODUCTION_AUDIT_REPORT.md)
 - **Clean Architecture Report**: [CLEAN_ARCHITECTURE_REFACTORING_REPORT.md](CLEAN_ARCHITECTURE_REFACTORING_REPORT.md)
@@ -217,16 +217,16 @@ export REDIS_ENABLED=false
 
 ---
 
-## ✅ Ready for Production
+##  Ready for Production
 
 **Production Readiness Score: 92.3/100**
 
-- Security: 97/100 ✅
-- Testing: 85/100 ✅
-- Performance: 91/100 ✅
-- Bug Risk: 96/100 ✅
+- Security: 97/100 
+- Testing: 85/100 
+- Performance: 91/100 
+- Bug Risk: 96/100 
 
-**Deployment Approved** ✅
+**Deployment Approved** 
 
 ---
 

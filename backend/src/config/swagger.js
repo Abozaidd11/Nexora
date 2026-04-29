@@ -12,7 +12,7 @@ const options = {
     },
     servers: [
       {
-        url: process.env.API_BASE_URL || 'http://localhost:5000/api',
+        url: process.env.API_BASE_URL || `http://localhost:${process.env.PORT || 5001}/api`,
         description: 'Local development server',
       },
     ],
@@ -34,7 +34,6 @@ const options = {
 
 const swaggerSpec = swaggerJsdoc(options);
 
-// Merge manually documented paths (bonus / complete Swagger coverage)
 swaggerSpec.paths = {
   ...(swaggerSpec.paths || {}),
   ...(manualPaths.paths || {}),

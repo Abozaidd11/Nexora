@@ -5,13 +5,13 @@
 
 module.exports = {
   env: process.env.NODE_ENV || 'development',
-  port: process.env.PORT || 5000,
+  port: process.env.PORT || 5001,
   mongoUri: process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce',
   // SECURITY: JWT_SECRET is now validated in core/security/jwt.js
  // No default fallback to prevent security issues
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '15m',
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:3000',
+  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   
   // Redis Configuration
   redis: {

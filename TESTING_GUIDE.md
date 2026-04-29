@@ -1,4 +1,4 @@
-# 🧪 API TESTING GUIDE
+#  API TESTING GUIDE
 
 ## Quick Test Commands
 

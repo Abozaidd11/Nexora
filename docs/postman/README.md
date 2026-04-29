@@ -10,7 +10,7 @@
 
 | Variable         | Example                         |
 |-----------------|----------------------------------|
-| `base_url`      | `http://localhost:5000/api`     |
+| `base_url`      | `http://localhost:5001/api`     |
 | `access_token`  | Paste JWT after login/register  |
 
 Set `access_token` from `POST {{base_url}}/auth/login` response field `data.accessToken`. For cookie-based refresh, use Postman’s cookie jar or call `auth/login` with the same domain.

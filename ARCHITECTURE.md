@@ -1,6 +1,6 @@
-# 🏗️ ENTERPRISE ARCHITECTURE GUIDE
+# ️ ENTERPRISE ARCHITECTURE GUIDE
 
-## 📋 TABLE OF CONTENTS
+##  TABLE OF CONTENTS
 
 1. [Overview](#overview)
 2. [Architecture Layers](#architecture-layers)
@@ -15,7 +15,7 @@
 
 ---
 
-## 🎯 OVERVIEW
+##  OVERVIEW
 
 This project follows **Clean Architecture** principles with clear separation of concerns:
 
@@ -36,14 +36,14 @@ MongoDB
 ```
 
 **Benefits:**
-- ✅ **Testability**: Each layer can be tested independently
-- ✅ **Maintainability**: Changes isolated to specific layers
-- ✅ **Scalability**: Easy to add new features
-- ✅ **Flexibility**: Swap implementations without breaking others
+-  **Testability**: Each layer can be tested independently
+-  **Maintainability**: Changes isolated to specific layers
+-  **Scalability**: Easy to add new features
+-  **Flexibility**: Swap implementations without breaking others
 
 ---
 
-## 🔄 ARCHITECTURE LAYERS
+##  ARCHITECTURE LAYERS
 
 ### 1. **Models** (`src/models/`)
 - Database schema definitions (Mongoose)
@@ -96,7 +96,7 @@ MongoDB
 
 ---
 
-## 🌊 REQUEST FLOW
+##  REQUEST FLOW
 
 ### Example: Create Order
 
@@ -140,7 +140,7 @@ MongoDB
 
 ---
 
-## 📁 FOLDER STRUCTURE
+##  FOLDER STRUCTURE
 
 ```
 src/
@@ -213,7 +213,7 @@ src/
 
 ---
 
-## 🔐 RBAC SYSTEM
+##  RBAC SYSTEM
 
 ### Architecture
 
@@ -315,22 +315,22 @@ node src/seeders/rbacSeeder.js
 
 **Output:**
 ```
-🚀 Starting RBAC Seeder...
-✅ Connected to MongoDB
+ Starting RBAC Seeder...
+ Connected to MongoDB
 
-📝 Seeding Permissions...
-✅ Created permission: USER_MANAGE
-✅ Created permission: ORDER_CREATE
+ Seeding Permissions...
+ Created permission: USER_MANAGE
+ Created permission: ORDER_CREATE
 ...
-✅ 8 permissions seeded successfully
+ 8 permissions seeded successfully
 
-👥 Seeding Roles...
-✅ Created role: SUPER_ADMIN with 8 permissions
-✅ Created role: ADMIN with 6 permissions
+ Seeding Roles...
+ Created role: SUPER_ADMIN with 8 permissions
+ Created role: ADMIN with 6 permissions
 ...
-✅ Roles seeded successfully
+ Roles seeded successfully
 
-🎉 RBAC Seeding Complete!
+ RBAC Seeding Complete!
 ```
 
 ### Assigning Roles to Users
@@ -349,7 +349,7 @@ await userRepository.assignRoles(userId, [managerRole._id]);
 
 ---
 
-## 🔧 COMPONENT DETAILS
+##  COMPONENT DETAILS
 
 ### **BaseRepository**
 
@@ -513,7 +513,7 @@ throw new AuthorizationError('You cannot view this order');
 
 ---
 
-## 💡 USAGE EXAMPLES
+##  USAGE EXAMPLES
 
 ### Complete Feature Example: User Management
 
@@ -706,7 +706,7 @@ module.exports = router;
 
 ---
 
-## 🔄 DATABASE TRANSACTIONS
+##  DATABASE TRANSACTIONS
 
 For operations that require atomicity (all-or-nothing):
 
@@ -752,7 +752,7 @@ class OrderService {
 
 ---
 
-## ⚠️ ERROR HANDLING
+## ️ ERROR HANDLING
 
 ### Error Response Format
 
@@ -800,63 +800,63 @@ throw new AuthorizationError('You cannot delete this resource');
 
 ---
 
-## ✅ BEST PRACTICES
+##  BEST PRACTICES
 
 ### 1. **Controller Responsibilities**
-✅ DO:
+ DO:
 - Validate input
 - Call service methods
 - Transform responses (DTOs)
 - Send HTTP responses
 
-❌ DON'T:
+ DON'T:
 - Contain business logic
 - Directly access database
 - Transform data manually
 
 ### 2. **Service Responsibilities**
-✅ DO:
+ DO:
 - Implement business logic
 - Orchestrate multiple repositories
 - Handle transactions
 - Validate business rules
 
-❌ DON'T:
+ DON'T:
 - Handle HTTP requests/responses
 - Access req/res objects
 
 ### 3. **Repository Responsibilities**
-✅ DO:
+ DO:
 - Execute database queries
 - Abstract database operations
 - Handle transactions
 
-❌ DON'T:
+ DON'T:
 - Contain business logic
 - Validate business rules
 
 ### 4. **Security**
-✅ Always use DTOs to filter sensitive fields
-✅ Validate all input using Joi schemas
-✅ Use async handler to catch errors
-✅ Apply RBAC middleware to protected routes
-✅ Use rate limiting for all auth endpoints
+ Always use DTOs to filter sensitive fields
+ Validate all input using Joi schemas
+ Use async handler to catch errors
+ Apply RBAC middleware to protected routes
+ Use rate limiting for all auth endpoints
 
 ### 5. **Error Handling**
-✅ Use custom error classes
-✅ Provide user-friendly messages
-✅ Log errors with context
-✅ Don't expose sensitive data
+ Use custom error classes
+ Provide user-friendly messages
+ Log errors with context
+ Don't expose sensitive data
 
 ### 6. **Testing**
-✅ Mock repositories in service tests
-✅ Mock services in controller tests
-✅ Test error scenarios
-✅ Test authorization separately
+ Mock repositories in service tests
+ Mock services in controller tests
+ Test error scenarios
+ Test authorization separately
 
 ---
 
-## 🚀 QUICK START
+##  QUICK START
 
 ### 1. Run RBAC Seeder
 ```bash
@@ -893,7 +893,7 @@ curl http://localhost:5000/api/users \
 
 ---
 
-## 📝 SUMMARY
+##  SUMMARY
 
 **Architecture Pattern:** Clean Architecture with Repository Pattern
 
@@ -907,13 +907,13 @@ curl http://localhost:5000/api/users \
 7. Middleware (Auth, RBAC, Error handling)
 
 **Key Features:**
-- ✅ Multi-role RBAC system
-- ✅ Permission-based authorization
-- ✅ Transaction support
-- ✅ Global error handling
-- ✅ Input validation (Joi)
-- ✅ Response transformation (DTOs)
-- ✅ Security hardening (rate limiting, CSRF, JWT)
+-  Multi-role RBAC system
+-  Permission-based authorization
+-  Transaction support
+-  Global error handling
+-  Input validation (Joi)
+-  Response transformation (DTOs)
+-  Security hardening (rate limiting, CSRF, JWT)
 
 **Ready for:**
 - Production deployment
@@ -923,5 +923,5 @@ curl http://localhost:5000/api/users \
 
 ---
 
-**Status:** ✅ Step 3.6 + Step 4 Complete  
+**Status:**  Step 3.6 + Step 4 Complete  
 **Next:** Implement remaining controllers and routes

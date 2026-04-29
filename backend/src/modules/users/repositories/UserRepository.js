@@ -13,7 +13,8 @@ class UserRepository {
    * @returns {Promise<Object|null>} User document
    */
   async findByEmail(email, includePassword = false) {
-    let query = User.findOne({ email });
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    let query = User.findOne({ email: normalizedEmail });
     if (includePassword) {
       query = query.select('+password');
     }
@@ -75,7 +76,8 @@ class UserRepository {
    * @returns {Promise<boolean>} True if exists
    */
   async emailExists(email) {
-    const count = await User.countDocuments({ email });
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const count = await User.countDocuments({ email: normalizedEmail });
     return count > 0;
   }
 }

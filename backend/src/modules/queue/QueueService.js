@@ -33,11 +33,11 @@ class QueueService {
       }
 
       this.enabled = true;
-      logger.info('✅ Queue system initialized');
+      logger.info(' Queue system initialized');
       return true;
     } catch (error) {
       this.enabled = false;
-      logger.error('❌ Queue initialization failed:', error.message);
+      logger.error(' Queue initialization failed:', error.message);
       return false;
     }
   }
@@ -93,10 +93,10 @@ class QueueService {
         ...options
       });
 
-      logger.info(`✅ Job ${jobName} added to queue ${queueName} (ID: ${job.id})`);
+      logger.info(` Job ${jobName} added to queue ${queueName} (ID: ${job.id})`);
       return job;
     } catch (error) {
-      logger.error(`❌ Failed to add job ${jobName} to queue ${queueName}:`, error.message);
+      logger.error(` Failed to add job ${jobName} to queue ${queueName}:`, error.message);
       return null;
     }
   }
@@ -123,19 +123,19 @@ class QueueService {
 
     // Worker events
     worker.on('completed', (job) => {
-      logger.info(`✅ Job ${job.id} completed in ${queueName}`);
+      logger.info(` Job ${job.id} completed in ${queueName}`);
     });
 
     worker.on('failed', (job, err) => {
-      logger.error(`❌ Job ${job.id} failed in ${queueName}:`, err.message);
+      logger.error(` Job ${job.id} failed in ${queueName}:`, err.message);
     });
 
     worker.on('error', (err) => {
-      logger.error(`❌ Worker error in ${queueName}:`, err.message);
+      logger.error(` Worker error in ${queueName}:`, err.message);
     });
 
     this.workers.set(queueName, worker);
-    logger.info(`✅ Worker registered for queue: ${queueName}`);
+    logger.info(` Worker registered for queue: ${queueName}`);
 
     return worker;
   }
@@ -252,7 +252,7 @@ class QueueService {
     try {
       const queue = this.getQueue(queueName);
       await queue.clean(grace, 1000, status);
-      logger.info(`🧹 Queue ${queueName} cleaned (${status})`);
+      logger.info(` Queue ${queueName} cleaned (${status})`);
       return true;
     } catch (error) {
       logger.error(`Error cleaning queue ${queueName}:`, error.message);
@@ -268,21 +268,21 @@ class QueueService {
       return;
     }
 
-    logger.info('🛑 Shutting down queue system...');
+    logger.info(' Shutting down queue system...');
 
     // Close all workers
     for (const [name, worker] of this.workers) {
       await worker.close();
-      logger.info(`✅ Worker ${name} closed`);
+      logger.info(` Worker ${name} closed`);
     }
 
     // Close all queues
     for (const [name, queue] of this.queues) {
       await queue.close();
-      logger.info(`✅ Queue ${name} closed`);
+      logger.info(` Queue ${name} closed`);
     }
 
-    logger.info('✅ Queue system shutdown complete');
+    logger.info(' Queue system shutdown complete');
   }
 }
 

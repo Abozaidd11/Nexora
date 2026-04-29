@@ -46,13 +46,17 @@ app.use(setupCompression());
 app.use(setupSecurityHeaders());
 
 // CORS
+const runtimePort = process.env.PORT || 5001;
 const allowedOrigins = [
   process.env.CLIENT_URL || 'http://localhost:5173',
+  process.env.API_BASE_URL?.replace(/\/api\/?$/, ''),
+  `http://localhost:${runtimePort}`,
   'http://localhost:5173',
   'http://localhost:5174',
   'http://localhost:5175',
   'http://localhost:3000',
-];
+  'http://localhost:5001',
+].filter(Boolean);
 app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (Postman, curl, etc.)

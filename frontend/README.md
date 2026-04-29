@@ -2,7 +2,7 @@
 
 A modern, production-ready SaaS e-commerce platform built with React 18, TypeScript, and TailwindCSS.
 
-## 🚀 Features
+##  Features
 
 - **Authentication System**: Complete auth flow with login, register, forgot password, and reset password
 - **Role-Based Access Control (RBAC)**: Admin and Customer roles with protected routes
@@ -13,7 +13,7 @@ A modern, production-ready SaaS e-commerce platform built with React 18, TypeScr
 - **Mobile-First Design**: Fully responsive design optimized for all devices
 - **Enterprise Architecture**: Clean, scalable code structure
 
-## 🛠️ Tech Stack
+## ️ Tech Stack
 
 ### Core
 - **React** 18.3.1 (stable)
@@ -30,7 +30,7 @@ A modern, production-ready SaaS e-commerce platform built with React 18, TypeScr
 - **TanStack Query (React Query)** 5.62.17
 - **Axios** 1.7.9
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 nexora-commerce/

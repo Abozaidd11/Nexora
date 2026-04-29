@@ -13,7 +13,7 @@ const Category = require('../src/modules/categories/models/Category');
  * Seed categories
  */
 const seedCategories = async () => {
-  logger.info('🌱 Seeding categories...');
+  logger.info(' Seeding categories...');
 
   const categories = [
     { name: 'Electronics', description: 'Electronic devices and accessories' },
@@ -31,7 +31,7 @@ const seedCategories = async () => {
     );
   }
 
-  logger.info(`✅ Seeded ${categories.length} categories`);
+  logger.info(` Seeded ${categories.length} categories`);
 };
 
 /**
@@ -41,7 +41,7 @@ const runSeeder = async () => {
   try {
     // Connect to database
     await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce');
-    logger.info('✅ Database connected');
+    logger.info(' Database connected');
 
     // Seed RBAC
     await seedRBAC();
@@ -49,10 +49,10 @@ const runSeeder = async () => {
     // Seed categories
     await seedCategories();
 
-    logger.info('✅ Seeding completed successfully');
+    logger.info(' Seeding completed successfully');
     process.exit(0);
   } catch (error) {
-    logger.error('❌ Seeding failed:', error);
+    logger.error(' Seeding failed:', error);
     process.exit(1);
   }
 };

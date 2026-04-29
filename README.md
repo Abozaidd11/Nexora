@@ -2,7 +2,7 @@
 
 > **Stage 5.1 + 5.2**: Enterprise Backend Foundation + Authentication Core System
 
-## 🏗️ Architecture
+## ️ Architecture
 
 This is a **production-ready** Node.js + Express + MongoDB backend following **Clean Architecture** principles with strict separation of concerns.
 
@@ -32,9 +32,9 @@ src/
 └── server.js           # Server entry point
 ```
 
-## ✨ Features
+##  Features
 
-### ✅ Implemented (Stage 5.1 + 5.2)
+###  Implemented (Stage 5.1 + 5.2)
 
 - **Clean Architecture**: Strict separation (Controllers → Services → Repositories → Models)
 - **Authentication System**:
@@ -58,7 +58,7 @@ src/
 - **Validation**: Input validation middleware
 - **Database**: MongoDB with Mongoose ODM, indexes, transactions
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -91,7 +91,7 @@ JWT_EXPIRES_IN=15m
 CLIENT_URL=http://localhost:3000
 ```
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### Authentication
 
@@ -116,7 +116,7 @@ CLIENT_URL=http://localhost:3000
 |--------|-------------------|-------------------|---------------|
 | GET    | `/api/health`     | Health check      | No            |
 
-## 🔐 Authentication Flow
+##  Authentication Flow
 
 ### Registration
 
@@ -168,7 +168,7 @@ Headers:
   Authorization: Bearer eyJhbGciOiJIUzI1...
 ```
 
-## 🛡️ Security Features
+## ️ Security Features
 
 - **Password Hashing**: bcrypt with 12 salt rounds
 - **JWT Tokens**: 
@@ -183,7 +183,7 @@ Headers:
 - **CORS**: Configured for specific origins
 - **Helmet.js**: Security headers
 
-## 📚 Code Structure Principles
+##  Code Structure Principles
 
 ### Controllers (Thin Layer)
 - **Only**: HTTP request/response handling
@@ -208,7 +208,7 @@ Headers:
 - Instance methods
 - **Example**: User schema with password comparison
 
-## 🔄 Error Response Format
+##  Error Response Format
 
 ### Success Response
 ```json
@@ -230,13 +230,13 @@ Headers:
 }
 ```
 
-## 🧪 Testing
+##  Testing
 
 ```bash
 cd backend && npm test
 ```
 
-## 🎓 Course bonuses (Swagger, Postman, env, coverage)
+##  Course bonuses (Swagger, Postman, env, coverage)
 
 See **[docs/BONUSES.md](docs/BONUSES.md)** for:
 
@@ -245,7 +245,7 @@ See **[docs/BONUSES.md](docs/BONUSES.md)** for:
 - **MongoDB / JWT** via `.env` (template: `backend/.env.example`)
 - **Integration tests** including **admin image upload** (multer) and extra endpoint smoke tests
 
-## 📈 Next Stages
+##  Next Stages
 
 - **Stage 5.3**: RBAC (Role-Based Access Control)
 - **Stage 5.4**: Redis caching layer
@@ -254,6 +254,6 @@ See **[docs/BONUSES.md](docs/BONUSES.md)** for:
 - **Stage 7**: Orders & Cart modules
 - **Stage 8**: Analytics dashboard
 
-## 📝 License
+##  License
 
 ISC
