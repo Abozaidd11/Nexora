@@ -150,8 +150,12 @@ export default function ShopLayout() {
                     onClick={() => setUserMenuOpen((o) => !o)}
                     className="flex items-center gap-2 p-2 rounded-lg hover:bg-muted transition-colors"
                   >
-                    <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
-                      {user.name?.[0]?.toUpperCase() ?? 'U'}
+                    <div className="w-7 h-7 overflow-hidden rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
+                      {user.profilePicture ? (
+                        <img src={user.profilePicture} alt={user.name || 'Profile'} className="h-full w-full object-cover" />
+                      ) : (
+                        user.name?.[0]?.toUpperCase() ?? 'U'
+                      )}
                     </div>
                   </button>
                   {userMenuOpen && (
@@ -160,6 +164,9 @@ export default function ShopLayout() {
                         <p className="text-sm font-semibold text-foreground truncate">{user.name}</p>
                         <p className="text-xs text-muted-foreground truncate">{user.email}</p>
                       </div>
+                      <Link to="/profile" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm transition-colors hover:bg-muted">
+                        <User size={14} /> {t('navigation.profile')}
+                      </Link>
                       {user.role === 'admin' && (
                         <Link to="/admin" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm transition-colors hover:bg-muted">
                           <User size={14} /> {t('navigation.admin')}

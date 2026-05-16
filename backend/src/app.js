@@ -84,7 +84,7 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-// Distributed rate limiting (Redis-based)
+// Rate limiting (in-memory; auth routes use authLimiter on authRoutes.js)
 app.use('/api', apiLimiter);
 
 // Static file serving for uploaded product images

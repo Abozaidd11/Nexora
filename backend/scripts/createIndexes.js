@@ -7,6 +7,7 @@
 
 const mongoose = require('mongoose');
 const config = require('../config');
+const logger = require('../src/core/utils/logger');
 
 const createAnalyticsIndexes = async () => {
   try {

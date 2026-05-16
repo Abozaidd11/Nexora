@@ -97,8 +97,12 @@ export default function Topbar({ onMenuToggle }) {
             onClick={() => { setDropdownOpen((s) => !s); setNotifOpen(false) }}
             className="flex items-center gap-2 p-1 rounded-lg hover:bg-accent transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
-              {initials}
+            <div className="w-8 h-8 overflow-hidden rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold">
+              {user?.profilePicture ? (
+                <img src={user.profilePicture} alt={user?.name || 'Profile'} className="h-full w-full object-cover" />
+              ) : (
+                initials
+              )}
             </div>
             <div className="hidden flex-col items-start text-start md:flex">
               <span className="text-sm font-medium leading-none text-foreground">{user?.name || t('admin.roleAdmin')}</span>
@@ -124,7 +128,7 @@ export default function Topbar({ onMenuToggle }) {
                   type="button"
                   onClick={() => {
                     setDropdownOpen(false)
-                    navigate('/admin')
+                    navigate('/profile')
                   }}
                   className={cn(
                     'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm',
@@ -133,7 +137,7 @@ export default function Topbar({ onMenuToggle }) {
                   )}
                 >
                   <User size={14} className="shrink-0" />
-                  {t('navigation.admin')}
+                  {t('navigation.profile')}
                 </button>
                 <button
                   type="button"

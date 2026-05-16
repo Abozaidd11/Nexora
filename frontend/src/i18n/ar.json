@@ -48,6 +48,29 @@
     "online": "متصل",
     "offline": "غير متصل"
   },
+  "profile": {
+    "badge": "الحساب",
+    "title": "الملف الشخصي",
+    "description": "إدارة بيانات حسابك وصورة الملف الشخصي.",
+    "accountDetails": "بيانات الحساب",
+    "accountDescription": "حدّث المعلومات الظاهرة في حسابك على نيكسورا.",
+    "photoTitle": "صورة الملف",
+    "photoDescription": "ارفع صورة JPG أو PNG أو GIF أو WebP وسيتم تحسينها تلقائيًا.",
+    "uploadPhoto": "رفع صورة",
+    "uploading": "جارٍ الرفع...",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "role": "الدور",
+    "save": "حفظ الملف",
+    "saved": "تم تحديث الملف الشخصي بنجاح",
+    "saveFailed": "فشل تحديث الملف الشخصي",
+    "avatarSaved": "تم تحديث صورة الملف",
+    "avatarFailed": "فشل رفع صورة الملف",
+    "errors": {
+      "name": "الاسم يجب أن يكون حرفين على الأقل",
+      "email": "أدخل بريدًا إلكترونيًا صحيحًا"
+    }
+  },
   "products": {
     "title": "المنتجات",
     "price": "السعر",
@@ -123,10 +146,6 @@
     "settings": "الإعدادات",
     "settingsDescription": "تفضيلات المتجر وخيارات الإدارة.",
     "settingsPlaceholder": "ستُضاف المزيد من الخيارات هنا مع تطور التطبيق.",
-    "chat": "دردشة العملاء",
-    "chatSubtitle": "إدارة محادثات الدعم الفني",
-    "typeMessage": "اكتب رسالة…",
-    "selectConversation": "اختر محادثة للبدء",
     "notificationsTitle": "الإشعارات",
     "noNotifications": "لا توجد إشعارات جديدة",
     "roleAdmin": "مسؤول",

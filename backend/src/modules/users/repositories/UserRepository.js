@@ -80,6 +80,21 @@ class UserRepository {
     const count = await User.countDocuments({ email: normalizedEmail });
     return count > 0;
   }
+
+  /**
+   * Check if email belongs to another user
+   * @param {string} email - Email to check
+   * @param {string} userId - Current user ID
+   * @returns {Promise<boolean>} True if another user has this email
+   */
+  async emailExistsForOtherUser(email, userId) {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    const count = await User.countDocuments({
+      email: normalizedEmail,
+      _id: { $ne: userId }
+    });
+    return count > 0;
+  }
 }
 
 module.exports = new UserRepository();

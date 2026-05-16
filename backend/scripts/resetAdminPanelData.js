@@ -15,7 +15,6 @@ const Product = require('../src/modules/products/models/Product');
 const Category = require('../src/modules/categories/models/Category');
 const Cart = require('../src/modules/cart/models/Cart');
 const Review = require('../src/modules/reviews/models/Review');
-const Conversation = require('../src/modules/chat/models/Conversation');
 
 const connect = async () => {
   const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce';
@@ -65,18 +64,16 @@ const resetData = async () => {
     Product.deleteMany({}),
     Category.deleteMany({}),
     Cart.deleteMany({}),
-    Review.deleteMany({}),
-    Conversation.deleteMany({})
+    Review.deleteMany({})
   ]);
 
-  const [usersAfter, ordersAfter, productsAfter, categoriesAfter, cartsAfter, reviewsAfter, conversationsAfter] = await Promise.all([
+  const [usersAfter, ordersAfter, productsAfter, categoriesAfter, cartsAfter, reviewsAfter] = await Promise.all([
     User.countDocuments({}),
     Order.countDocuments({}),
     Product.countDocuments({}),
     Category.countDocuments({}),
     Cart.countDocuments({}),
-    Review.countDocuments({}),
-    Conversation.countDocuments({})
+    Review.countDocuments({})
   ]);
 
   const uploads = clearUploads();
@@ -88,8 +85,7 @@ const resetData = async () => {
       products: results[2].deletedCount,
       categories: results[3].deletedCount,
       carts: results[4].deletedCount,
-      reviews: results[5].deletedCount,
-      conversations: results[6].deletedCount
+      reviews: results[5].deletedCount
     },
     remaining: {
       usersBefore,
@@ -99,8 +95,7 @@ const resetData = async () => {
       productsAfter,
       categoriesAfter,
       cartsAfter,
-      reviewsAfter,
-      conversationsAfter
+      reviewsAfter
     },
     uploads
   };
@@ -120,7 +115,6 @@ const main = async () => {
     logger.info(`Removed categories: ${summary.deleted.categories}`);
     logger.info(`Removed carts: ${summary.deleted.carts}`);
     logger.info(`Removed reviews: ${summary.deleted.reviews}`);
-    logger.info(`Removed conversations: ${summary.deleted.conversations}`);
 
     if (summary.uploads.exists) {
       logger.info(`Removed upload entries: ${summary.uploads.removed} (${summary.uploads.path})`);

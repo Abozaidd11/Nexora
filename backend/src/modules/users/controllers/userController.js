@@ -29,7 +29,24 @@ const updateProfile = asyncHandler(async (req, res) => {
   sendSuccess(res, user, 'Profile updated successfully');
 });
 
+/**
+ * @desc    Upload user profile picture
+ * @route   POST /api/users/profile/avatar
+ * @access  Private
+ */
+const uploadAvatar = asyncHandler(async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ success: false, message: 'No file uploaded' });
+  }
+
+  const url = `${req.protocol}://${req.get('host')}/uploads/profiles/${req.file.filename}`;
+  const user = await userService.updateProfile(req.user.userId, { profilePicture: url });
+
+  sendSuccess(res, { user, url }, 'Profile picture uploaded successfully');
+});
+
 module.exports = {
   getProfile,
-  updateProfile
+  updateProfile,
+  uploadAvatar
 };

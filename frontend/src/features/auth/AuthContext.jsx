@@ -154,11 +154,30 @@ export function AuthProvider({ children }) {
     return userData
   }, [redirectByRole])
 
+  const persistUser = useCallback((userData) => {
+    setUser(userData)
+    setIsAuthenticated(true)
+    localStorage.setItem('nx_user', JSON.stringify(userData))
+    return userData
+  }, [])
+
+  const updateProfile = useCallback(async (payload) => {
+    const userData = await authApi.updateProfile(payload)
+    return persistUser(userData)
+  }, [persistUser])
+
+  const uploadAvatar = useCallback(async (file) => {
+    const data = await authApi.uploadAvatar(file)
+    const userData = data.user || data
+    return persistUser(userData)
+  }, [persistUser])
+
   const refreshToken = useCallback(async () => {
     const data = await authApi.refreshToken()
-    memoryToken = data.token
-    localStorage.setItem('nx_token', data.token)
-    return data.token
+    const newToken = data.accessToken || data.token
+    memoryToken = newToken
+    localStorage.setItem('nx_token', newToken)
+    return newToken
   }, [])
 
   const value = {
@@ -169,6 +188,8 @@ export function AuthProvider({ children }) {
     register,
     logout,
     refreshToken,
+    updateProfile,
+    uploadAvatar,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

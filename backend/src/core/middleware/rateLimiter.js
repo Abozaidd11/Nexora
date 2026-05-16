@@ -5,15 +5,20 @@
 
 const rateLimit = require('express-rate-limit');
 
+const isDev = process.env.NODE_ENV !== 'production';
+const windowMs = Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000;
+
 /**
- * Rate limiter for authentication routes
+ * Rate limiter for authentication routes (login, register, refresh)
  */
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 50, // 50 requests per window
+  windowMs,
+  max: isDev
+    ? 500
+    : Number(process.env.RATE_LIMIT_AUTH_MAX) || 50,
   message: {
     success: false,
-    message: 'Too many attempts, please try again later',
+    message: 'Too many authentication attempts, please try again later',
     code: 'RATE_LIMIT_EXCEEDED',
     timestamp: new Date().toISOString()
   },
@@ -22,11 +27,17 @@ const authLimiter = rateLimit({
 });
 
 /**
- * General API rate limiter
+ * General API rate limiter — skips /auth/* (those use authLimiter on the route)
  */
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // 100 requests per window
+  windowMs,
+  max: isDev
+    ? 10000
+    : Number(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
+  skip: (req) => {
+    const path = req.path || '';
+    return path.startsWith('/auth') || path === '/health';
+  },
   message: {
     success: false,
     message: 'Too many requests, please slow down',

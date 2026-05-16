@@ -1,0 +1,378 @@
+/* ============================================================================
+   Nexora Commerce — PDF stylesheet
+   Used by md-to-pdf (via puppeteer / headless Chrome).
+   Style: professional-modern. Uses native system font stack (no web fonts)
+   so the PDF renders without external network access.
+   ============================================================================ */
+
+:root {
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-bg: #ffffff;
+  --color-accent: #1e3a8a;
+  --color-accent-soft: #3b82f6;
+  --color-border: #e5e7eb;
+  --color-zebra: #f9fafb;
+  --color-code-bg: #f3f4f6;
+  --color-th-bg: #1e3a8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------- Headings -------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 22pt;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.35em;
+  border-bottom: 3px solid var(--color-accent);
+  page-break-before: always;
+  break-before: page;
+}
+
+h2 {
+  font-size: 15.5pt;
+  color: var(--color-accent);
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--color-border);
+}
+
+h3 {
+  font-size: 12.5pt;
+  color: var(--color-text);
+}
+
+h4 {
+  font-size: 11pt;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h5, h6 {
+  font-size: 10.5pt;
+  color: var(--color-muted);
+}
+
+/* -------------------- Cover Page -------------------- */
+
+.cover {
+  text-align: center;
+  padding-top: 6em;
+  page-break-after: always;
+  break-after: page;
+}
+
+.cover h1 {
+  font-size: 36pt;
+  border-bottom: none;
+  padding-bottom: 0;
+  page-break-before: avoid;
+  break-before: auto;
+  margin: 0 0 0.25em;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+
+.cover h3 {
+  font-size: 17pt;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin: 0 0 0.6em;
+  letter-spacing: 0.01em;
+}
+
+.cover p {
+  text-align: center;
+}
+
+.cover strong {
+  display: block;
+  font-size: 12pt;
+  margin: 0.5em 0 2.5em;
+  letter-spacing: 0.02em;
+}
+
+.cover em,
+.cover i {
+  display: inline-block;
+  margin-top: 3em;
+  color: var(--color-muted);
+  font-size: 10.5pt;
+  font-style: italic;
+  max-width: 75%;
+}
+
+/* Cover metadata table */
+.cover-meta {
+  margin: 2em auto 3em;
+  max-width: 70%;
+}
+
+.cover-meta table {
+  margin: 0 auto;
+  width: 100%;
+  border: none;
+  font-size: 11pt;
+  background: transparent;
+}
+
+.cover-meta th,
+.cover-meta td {
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 8px 14px;
+  text-align: left;
+  background: transparent !important;
+  vertical-align: middle;
+}
+
+.cover-meta tr:nth-child(even) td {
+  background: transparent !important;
+}
+
+.cover-meta tr:last-child td {
+  border-bottom: none;
+}
+
+.cover-meta thead {
+  display: none;
+}
+
+.page-break {
+  page-break-after: always;
+  break-after: page;
+  height: 0;
+}
+
+/* -------------------- Paragraphs & links -------------------- */
+
+p {
+  margin: 0.55em 0;
+  text-align: justify;
+  hyphens: auto;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+em {
+  color: var(--color-muted);
+}
+
+/* -------------------- Lists -------------------- */
+
+ul, ol {
+  padding-left: 1.4em;
+  margin: 0.55em 0;
+}
+
+ul li, ol li {
+  margin: 0.18em 0;
+}
+
+ul li::marker {
+  color: var(--color-accent);
+}
+
+/* Table of Contents lists tighter */
+h2#table-of-contents ~ ul,
+h2#table-of-contents + p + ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* -------------------- Tables -------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+th, td {
+  border: 1px solid var(--color-border);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--color-th-bg);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 9.5pt;
+  letter-spacing: 0.01em;
+}
+
+tr:nth-child(even) td {
+  background: var(--color-zebra);
+}
+
+td code {
+  background: transparent;
+  padding: 0;
+  color: var(--color-accent);
+  font-size: 0.95em;
+}
+
+/* -------------------- Code -------------------- */
+
+code {
+  font-family: 'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 0.9em;
+  background: var(--color-code-bg);
+  color: var(--color-accent);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--color-code-bg);
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 9pt;
+  line-height: 1.45;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin: 0.9em 0;
+  border-left: 3px solid var(--color-accent);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--color-text);
+  font-size: 9pt;
+}
+
+/* -------------------- Blockquotes & callouts -------------------- */
+
+blockquote {
+  border-left: 3px solid var(--color-accent-soft);
+  padding: 0.5em 1em;
+  margin: 1em 0;
+  background: var(--color-zebra);
+  color: var(--color-text);
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+blockquote p {
+  margin: 0.3em 0;
+  text-align: left;
+}
+
+blockquote strong:first-child {
+  color: var(--color-accent);
+}
+
+/* -------------------- Horizontal rules -------------------- */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 1.6em 0;
+}
+
+/* -------------------- Images & diagrams -------------------- */
+/*
+ * Bound every image to one page:
+ *   - max-width  100% of the content area (~180 mm on A4 with our margins)
+ *   - max-height ~220 mm so even tall mermaid flowcharts fit on a single page
+ *
+ * Chrome's print engine respects both constraints simultaneously while
+ * preserving the intrinsic aspect ratio (auto width/height), so we never get
+ * a diagram split across two pages or scaled wider than the column.
+ *
+ * page-break-inside: avoid is intentionally OFF here. With max-height set the
+ * image always fits on one page anyway, and leaving the rule off lets the
+ * heading above it stay on the same page instead of being orphaned.
+ */
+
+img {
+  max-width: 100%;
+  max-height: 220mm;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 1.1em auto;
+  object-fit: contain;
+}
+
+/* Pre-rendered mermaid diagrams use the same constraints (no override). */
+img[src*="Nexora-rendered"],
+img[src$=".svg"] {
+  max-width: 100%;
+  margin: 1.4em auto;
+}
+
+/* The few diagrams that are intrinsically wider than tall benefit from a
+ * dedicated keep-together rule so they at least don't end up half on a
+ * previous page when there's enough vertical room.
+ */
+p > img,
+p:has(> img:only-child) {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* -------------------- Page setup -------------------- */
+
+@page {
+  size: A4;
+  margin: 20mm 15mm;
+}
+
+@page :first {
+  margin: 0;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Avoid orphans/widows */
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+}

@@ -36,4 +36,18 @@ export const authApi = {
     const res = await api.get('/users/profile')
     return res.data.data  // { user } or user directly
   },
+
+  updateProfile: async (payload) => {
+    const res = await api.put('/users/profile', payload)
+    return res.data.data
+  },
+
+  uploadAvatar: async (file) => {
+    const formData = new FormData()
+    formData.append('avatar', file)
+    const res = await api.post('/users/profile/avatar', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return res.data.data
+  },
 }

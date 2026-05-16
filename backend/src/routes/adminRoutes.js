@@ -19,7 +19,7 @@ const { validateStatusUpdate } = require('../modules/orders/validators/orderVali
 const asyncHandler = require('../core/middleware/asyncHandler');
 const Category = require('../modules/categories/models/Category');
 const { sendSuccess } = require('../core/utils/response');
-const upload = require('../core/middleware/upload');
+const { upload, processProductImage } = require('../core/middleware/upload');
 
 // Apply auth + admin guard to every route in this router
 router.use(authenticate, requireAdmin);
@@ -67,9 +67,9 @@ router.get('/categories', asyncHandler(async (req, res) => {
 
 /**
  * @route   POST /api/admin/upload
- * @desc    Upload a single product image — returns persistent URL
+ * @desc    Upload, optimize, and persist a single product image
  */
-router.post('/upload', upload.single('image'), (req, res) => {
+router.post('/upload', upload.single('image'), processProductImage, (req, res) => {
   if (!req.file) {
     return res.status(400).json({ success: false, message: 'No file uploaded' });
   }

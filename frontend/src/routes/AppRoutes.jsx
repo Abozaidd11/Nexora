@@ -6,6 +6,7 @@ import Login from '@/features/auth/pages/Login'
 import Register from '@/features/auth/pages/Register'
 import ForgotPassword from '@/features/auth/pages/ForgotPassword'
 import ResetPassword from '@/features/auth/pages/ResetPassword'
+import Profile from '@/features/auth/pages/Profile'
 
 // Admin
 import AdminLayout from '@/features/admin/layout/AdminLayout'
@@ -35,6 +36,14 @@ function RequireCustomer({ children }) {
   if (isLoading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground text-sm">Loading...</div>
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />
   if (user.role === 'admin') return <Navigate to="/admin" replace />
+  return children
+}
+
+function RequireAuthenticated({ children }) {
+  const { user, isLoading } = useAuth()
+  const location = useLocation()
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground text-sm">Loading...</div>
+  if (!user) return <Navigate to="/login" state={{ from: location }} replace />
   return children
 }
 
@@ -83,6 +92,7 @@ const AppRoutes = () => {
           <Route path="shop" element={<Shop />} />
           <Route path="products/:id" element={<ProductDetails />} />
           <Route path="about" element={<About />} />
+          <Route path="profile" element={<RequireAuthenticated><Profile /></RequireAuthenticated>} />
           <Route path="orders/history" element={<RequireCustomer><OrderHistory /></RequireCustomer>} />
           <Route path="cart" element={<RequireCustomer><Cart /></RequireCustomer>} />
           <Route path="checkout" element={<RequireCustomer><Checkout /></RequireCustomer>} />

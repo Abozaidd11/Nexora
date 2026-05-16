@@ -47,6 +47,29 @@
     "online": "Online",
     "offline": "Offline"
   },
+  "profile": {
+    "badge": "Account",
+    "title": "Profile",
+    "description": "Manage your account details and profile picture.",
+    "accountDetails": "Account details",
+    "accountDescription": "Update the information shown across your Nexora account.",
+    "photoTitle": "Profile photo",
+    "photoDescription": "Upload a JPG, PNG, GIF, or WebP image. It will be optimized automatically.",
+    "uploadPhoto": "Upload photo",
+    "uploading": "Uploading...",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "save": "Save profile",
+    "saved": "Profile updated successfully",
+    "saveFailed": "Failed to update profile",
+    "avatarSaved": "Profile picture updated",
+    "avatarFailed": "Failed to upload profile picture",
+    "errors": {
+      "name": "Name must be at least 2 characters",
+      "email": "Please enter a valid email address"
+    }
+  },
   "products": {
     "title": "Products",
     "price": "Price",
@@ -122,10 +145,6 @@
     "settings": "Settings",
     "settingsDescription": "Store preferences and admin options.",
     "settingsPlaceholder": "More controls will be added here as the app grows.",
-    "chat": "Customer Chat",
-    "chatSubtitle": "Manage customer support conversations",
-    "typeMessage": "Type a message\u2026",
-    "selectConversation": "Select a conversation to start chatting",
     "notificationsTitle": "Notifications",
     "noNotifications": "No new notifications",
     "roleAdmin": "Admin",

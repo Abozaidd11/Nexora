@@ -1,0 +1,14 @@
+{
+  "name": "nexora-docs",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PDF build toolchain for Nexora Commerce documentation.",
+  "scripts": {
+    "build:pdf": "bash build-pdf.sh",
+    "build:pdf:fast": "node build-pdf.js"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^10.9.1",
+    "md-to-pdf": "^5.2.4"
+  }
+}
